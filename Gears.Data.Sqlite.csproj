@@ -12,8 +12,8 @@
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/TernaryTech-io/Gears.Data.SqLite</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/TernaryTech-io/Gears.Data.SqLite</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/TernaryTech-io/Gears.Data.Sqlite</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/TernaryTech-io/Gears.Data.Sqlite</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
   </PropertyGroup>
 
@@ -33,10 +33,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Gears.Data.Core\Gears.Data.Core.csproj" />
+    <ProjectReference Include="..\..\Core\Gears.Data.Core.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <InternalsVisibleTo Include="Gears.Data.SqlLite.Tests" />
+    <InternalsVisibleTo Include="Gears.Data.Sqlite.Tests" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="gears-teal.ico" />

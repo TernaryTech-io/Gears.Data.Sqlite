@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
-namespace Gears.Data.SqlLite;
+namespace Gears.Data.Sqlite;
 
 /// <summary>
 /// The SQLite file store. SQLite has no native file storage, so files are kept as a
@@ -9,18 +9,18 @@ namespace Gears.Data.SqlLite;
 /// (see <see cref="EFCoreChunkedFileStorage"/>), in the same database file as the data source it
 /// is opened alongside.
 /// </summary>
-[DataSourceProvider(DataSourceProvider.SqlLite)]
-public class SqlLiteFileStore : SqlLiteDataSource<SqlLiteFileStore, IFileStorage>, IFileStore
+[DataSourceProvider(DataSourceProvider.Sqlite)]
+public class SqliteFileStore : SqliteDataSource<SqliteFileStore, IFileStorage>, IFileStore
 {
     private readonly EFCoreChunkedFileStorage _storage;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="SqlLiteFileStore"/> class.
+    /// Initializes a new instance of the <see cref="SqliteFileStore"/> class.
     /// </summary>
     /// <param name="settings">The database settings; <see cref="DataSourceSettings.FileStorage"/> controls chunking.</param>
     /// <param name="options">The EF Core context options.</param>
     /// <param name="logger">The logger used by the file store.</param>
-    public SqlLiteFileStore(DatabaseSettings settings, DbContextOptions options, ILogger logger) : base(settings, options, logger)
+    public SqliteFileStore(DatabaseSettings settings, DbContextOptions options, ILogger logger) : base(settings, options, logger)
     {
         _storage = new EFCoreChunkedFileStorage(this, settings.FileStorage, logger);
     }

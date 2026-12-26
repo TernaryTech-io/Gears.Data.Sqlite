@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging;
 using System.Diagnostics;
 using System.Text.RegularExpressions;
 
-namespace Gears.Data.SqlLite;
+namespace Gears.Data.Sqlite;
 
 /// <summary>
 /// Creates, deletes and migrates the SQLite database behind a data source. The database is a
@@ -16,8 +16,8 @@ namespace Gears.Data.SqlLite;
 /// SQLite has no schemas, so the schema operations map onto the table operations.
 /// </summary>
 /// <typeparam name="TData">The SQLite data source type.</typeparam>
-[DataSourceProvider(DataSourceProvider.SqlLite)]
-public partial class SqlLiteDataSourceBuilder<TData> : EFCoreDataSourceBuilder<TData>
+[DataSourceProvider(DataSourceProvider.Sqlite)]
+public partial class SqliteDataSourceBuilder<TData> : EFCoreDataSourceBuilder<TData>
     where TData : DbContext, IDatabaseSource
 {
     private const int DeleteAttempts = 3;
@@ -25,11 +25,11 @@ public partial class SqlLiteDataSourceBuilder<TData> : EFCoreDataSourceBuilder<T
     private static readonly string[] CompanionFileSuffixes = ["-wal", "-shm", "-journal"];
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="SqlLiteDataSourceBuilder{TData}"/> class.
+    /// Initializes a new instance of the <see cref="SqliteDataSourceBuilder{TData}"/> class.
     /// </summary>
     /// <param name="logger">The logger used by the builder.</param>
     /// <param name="contextFactory">The factory used to open data source instances.</param>
-    public SqlLiteDataSourceBuilder(ILogger<SqlLiteDataSourceBuilder<TData>> logger, SqlLiteDataSourceFactory contextFactory)
+    public SqliteDataSourceBuilder(ILogger<SqliteDataSourceBuilder<TData>> logger, SqliteDataSourceFactory contextFactory)
         : base(logger, contextFactory)
     {
     }

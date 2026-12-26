@@ -1,12 +1,12 @@
 using Gears.Data;
 
-[assembly: TernaryData(DataSourceProvider.SqlLite)]
+[assembly: TernaryData(DataSourceProvider.Sqlite)]
 
-namespace Gears.Data.SqlLite;
+namespace Gears.Data.Sqlite;
 
 /// <summary>
-/// Marker type for the Gears.Data.SqlLite assembly.
+/// Marker type for the Gears.Data.Sqlite assembly.
 /// </summary>
-public class SqlLiteCore
+public class SqliteCore
 {
 }

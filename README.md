@@ -1,4 +1,4 @@
-# Gears.Data.SqlLite
+# Gears.Data.Sqlite
 
 SQLite provider for Gears.Data, built on Entity Framework Core (`Microsoft.EntityFrameworkCore.Sqlite`).
 
@@ -7,15 +7,15 @@ SQLite provider for Gears.Data, built on Entity Framework Core (`Microsoft.Entit
 Derive a data source and a provider for your record interface:
 
 ```csharp
-public class CustomerDb : SqlLiteDataSource<CustomerDb, ICustomerRecord>
+public class CustomerDb : SqliteDataSource<CustomerDb, ICustomerRecord>
 {
     public CustomerDb(DatabaseSettings settings, DbContextOptions options, ILogger<CustomerDb> logger)
         : base(settings, options, logger) { }
 }
 
-public class CustomerProvider : SqlLiteProvider<CustomerDb, ICustomerRecord>
+public class CustomerProvider : SqliteProvider<CustomerDb, ICustomerRecord>
 {
-    public CustomerProvider(ILogger<CustomerProvider> logger, SqlLiteDataSourceFactory factory)
+    public CustomerProvider(ILogger<CustomerProvider> logger, SqliteDataSourceFactory factory)
         : base(logger, factory) { }
 }
 ```
@@ -23,12 +23,12 @@ public class CustomerProvider : SqlLiteProvider<CustomerDb, ICustomerRecord>
 Then register them:
 
 ```csharp
-services.UseSqlLiteDataSource<ICustomerRecord>(s => s
+services.UseSqliteDataSource<ICustomerRecord>(s => s
     .UseConnection("Data Source=data/customers.db")
     .UseCasing(table: CasingOption.SnakeCase, column: CasingOption.SnakeCase));
 
 // or from appsettings.json (TernaryData:DataSources:Customers):
-services.UseSqlLiteDataSource<ICustomerRecord>(configuration, "Customers");
+services.UseSqliteDataSource<ICustomerRecord>(configuration, "Customers");
 ```
 
 `UseSqlite` is applied for you with the settings' connection string, `ExecutionTimeout` (command timeout), `MaxBatchSize` and `Migrations.Assembly`. Pass a final `options => ...` argument to add logging or other `DbContextOptionsBuilder` configuration. See the Gears.Data.Core README for every setting.
@@ -39,7 +39,7 @@ The connection string must include `Data Source`. The data source is read-only w
 
 ## File storage
 
-`provider.Upload(file)` / `Download(id)` store files through `SqlLiteFileStore` in the same database file, as 255 KiB blob chunks by default (`FileStorage.ChunkSize`; see the Gears.Data.Core README). Measured on a dev machine (net10.0):
+`provider.Upload(file)` / `Download(id)` store files through `SqliteFileStore` in the same database file, as 255 KiB blob chunks by default (`FileStorage.ChunkSize`; see the Gears.Data.Core README). Measured on a dev machine (net10.0):
 
 | File | Upload | Download |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ Chunks of 64 KiB–1 MiB perform similarly. Very small chunks are slow: 1 KiB ch
 
 ## Building the database
 
-`SqlLiteDataSourceBuilder<TData>` creates and deletes the database file, creates tables, and manages EF Core migrations (`CreateMigration`, `ApplyMigrations`, `ListMigrations`, `DeleteMigration`, `GenerateMigrationScript`; idempotent scripts aren't supported on SQLite).
+`SqliteDataSourceBuilder<TData>` creates and deletes the database file, creates tables, and manages EF Core migrations (`CreateMigration`, `ApplyMigrations`, `ListMigrations`, `DeleteMigration`, `GenerateMigrationScript`; idempotent scripts aren't supported on SQLite).
 
 - `CreateDatabase` creates the file's folder if needed. When the file already exists, it adds only the missing tables.
 - `DeleteDatabase` releases pooled connections, then deletes the file and its `-wal`/`-shm`/`-journal` companions, retrying briefly if Windows reports the file locked. EF creates SQLite databases in WAL mode, so pooled connections keep those files open. If the file can't be deleted (for example, it's open in another program), the method logs an error and returns `false`. It never reports success when the file is still there.
@@ -68,7 +68,7 @@ Chunks of 64 KiB–1 MiB perform similarly. Very small chunks are slow: 1 KiB ch
 - SQLite has no schemas: `CreateSchema` is a no-op and `DeleteSchema` drops the data source's tables. That's what `CreateDatabase(dropIfExists: true)` does when `Protection.NeverDeleteDatabase` is set.
 - `ExistingDatabase` mode refuses every drop.
 
-For early development, `SqlLiteScriptGenerator.SqlTableGenerator` generates CREATE and ALTER TABLE scripts straight from the attributes. Column type or nullability changes are emitted as a full table rebuild, since SQLite has no `ALTER COLUMN`.
+For early development, `SqliteScriptGenerator.SqlTableGenerator` generates CREATE and ALTER TABLE scripts straight from the attributes. Column type or nullability changes are emitted as a full table rebuild, since SQLite has no `ALTER COLUMN`.
 
 ## Part of Gears.Data
 

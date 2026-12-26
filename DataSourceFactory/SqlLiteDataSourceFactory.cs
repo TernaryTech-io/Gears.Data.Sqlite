@@ -1,22 +1,22 @@
 using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Logging;
 
-namespace Gears.Data.SqlLite;
+namespace Gears.Data.Sqlite;
 
 /// <summary>
 /// Creates SQLite data sources.
 /// </summary>
-public class SqlLiteDataSourceFactory : EFCoreDataSourceFactory
+public class SqliteDataSourceFactory : EFCoreDataSourceFactory
 {
     /// <summary>
-    /// Initializes a new instance of the <see cref="SqlLiteDataSourceFactory"/> class. Warns once
+    /// Initializes a new instance of the <see cref="SqliteDataSourceFactory"/> class. Warns once
     /// when the connection string enables the shared cache, which Microsoft.Data.Sqlite
     /// discourages (it serializes access and is incompatible with WAL mode's concurrency).
     /// </summary>
     /// <param name="sp">The service provider used to resolve dependencies.</param>
     /// <param name="options">The SQLite provider options.</param>
     /// <param name="logFactory">The logger factory used to create loggers.</param>
-    public SqlLiteDataSourceFactory(IServiceProvider sp, SqlLiteDataSourceOptions options, ILoggerFactory logFactory)
+    public SqliteDataSourceFactory(IServiceProvider sp, SqliteDataSourceOptions options, ILoggerFactory logFactory)
         : base(sp, options, logFactory)
     {
         try

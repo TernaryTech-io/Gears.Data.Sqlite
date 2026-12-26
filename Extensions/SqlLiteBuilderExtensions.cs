@@ -3,7 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
-namespace Gears.Data.SqlLite;
+namespace Gears.Data.Sqlite;
 
 /// <summary>
 /// Registration helpers for the SQLite provider. Each overload registers the data source,
@@ -15,7 +15,7 @@ namespace Gears.Data.SqlLite;
 /// (<c>UseSqlite</c> with the settings' timeout, batch size and migrations assembly); the
 /// optional provider action runs afterwards to add to or override it.
 /// </remarks>
-public static class SqlLiteBuilderExtensions
+public static class SqliteBuilderExtensions
 {
     #region Configured in code
     /// <summary>Registers a SQLite data source for <typeparamref name="TInterface"/>, configuring its settings in code.</summary>
@@ -25,21 +25,21 @@ public static class SqlLiteBuilderExtensions
     /// <param name="configureProvider">Optionally adds to or overrides the <see cref="DbContextOptionsBuilder"/>.</param>
     /// <returns>The same service collection, for chaining.</returns>
     /// <exception cref="TernaryDataSettingsException">The settings have validation errors.</exception>
-    public static IServiceCollection UseSqlLiteDataSource<TInterface>(this IServiceCollection services,
+    public static IServiceCollection UseSqliteDataSource<TInterface>(this IServiceCollection services,
         Action<DatabaseSettings> configureSettings, Action<DatabaseSettings, DbContextOptionsBuilder>? configureProvider = null)
         where TInterface : class, IRecord
-        => services.UseSqlLiteDataSource(typeof(TInterface), DependenctInjectionExtentions.CreateSettings(configureSettings), configureProvider);
+        => services.UseSqliteDataSource(typeof(TInterface), DependenctInjectionExtentions.CreateSettings(configureSettings), configureProvider);
 
-    /// <inheritdoc cref="UseSqlLiteDataSource{TInterface}(IServiceCollection, Action{DatabaseSettings}, Action{DatabaseSettings, DbContextOptionsBuilder}?)"/>
-    public static IServiceCollection UseSqlLiteDataSource<TInterface>(this IServiceCollection services,
+    /// <inheritdoc cref="UseSqliteDataSource{TInterface}(IServiceCollection, Action{DatabaseSettings}, Action{DatabaseSettings, DbContextOptionsBuilder}?)"/>
+    public static IServiceCollection UseSqliteDataSource<TInterface>(this IServiceCollection services,
         Action<DatabaseSettings> configureSettings, Action<DbContextOptionsBuilder> configureOptions)
         where TInterface : class, IRecord
-        => services.UseSqlLiteDataSource<TInterface>(configureSettings, DependenctInjectionExtentions.Adapt(configureOptions));
+        => services.UseSqliteDataSource<TInterface>(configureSettings, DependenctInjectionExtentions.Adapt(configureOptions));
 
-    /// <inheritdoc cref="UseSqlLiteDataSource{TInterface}(IServiceCollection, Action{DatabaseSettings}, Action{DatabaseSettings, DbContextOptionsBuilder}?)"/>
-    public static IServiceCollection UseSqlLiteDataSource(this IServiceCollection services, Type interfaceType,
+    /// <inheritdoc cref="UseSqliteDataSource{TInterface}(IServiceCollection, Action{DatabaseSettings}, Action{DatabaseSettings, DbContextOptionsBuilder}?)"/>
+    public static IServiceCollection UseSqliteDataSource(this IServiceCollection services, Type interfaceType,
         Action<DatabaseSettings> configureSettings, Action<DatabaseSettings, DbContextOptionsBuilder>? configureProvider = null)
-        => services.UseSqlLiteDataSource(interfaceType, DependenctInjectionExtentions.CreateSettings(configureSettings), configureProvider);
+        => services.UseSqliteDataSource(interfaceType, DependenctInjectionExtentions.CreateSettings(configureSettings), configureProvider);
     #endregion
 
     #region Settings instance
@@ -50,22 +50,22 @@ public static class SqlLiteBuilderExtensions
     /// <param name="configureProvider">Optionally adds to or overrides the <see cref="DbContextOptionsBuilder"/>.</param>
     /// <returns>The same service collection, for chaining.</returns>
     /// <exception cref="TernaryDataSettingsException">The settings have validation errors.</exception>
-    public static IServiceCollection UseSqlLiteDataSource<TInterface>(this IServiceCollection services,
+    public static IServiceCollection UseSqliteDataSource<TInterface>(this IServiceCollection services,
         DatabaseSettings settings, Action<DatabaseSettings, DbContextOptionsBuilder>? configureProvider = null)
         where TInterface : class, IRecord
-        => services.UseSqlLiteDataSource(typeof(TInterface), settings, configureProvider);
+        => services.UseSqliteDataSource(typeof(TInterface), settings, configureProvider);
 
-    /// <inheritdoc cref="UseSqlLiteDataSource{TInterface}(IServiceCollection, DatabaseSettings, Action{DatabaseSettings, DbContextOptionsBuilder}?)"/>
-    public static IServiceCollection UseSqlLiteDataSource<TInterface>(this IServiceCollection services,
+    /// <inheritdoc cref="UseSqliteDataSource{TInterface}(IServiceCollection, DatabaseSettings, Action{DatabaseSettings, DbContextOptionsBuilder}?)"/>
+    public static IServiceCollection UseSqliteDataSource<TInterface>(this IServiceCollection services,
         DatabaseSettings settings, Action<DbContextOptionsBuilder> configureOptions)
         where TInterface : class, IRecord
-        => services.UseSqlLiteDataSource(typeof(TInterface), settings, DependenctInjectionExtentions.Adapt(configureOptions));
+        => services.UseSqliteDataSource(typeof(TInterface), settings, DependenctInjectionExtentions.Adapt(configureOptions));
 
-    /// <inheritdoc cref="UseSqlLiteDataSource{TInterface}(IServiceCollection, DatabaseSettings, Action{DatabaseSettings, DbContextOptionsBuilder}?)"/>
-    public static IServiceCollection UseSqlLiteDataSource(this IServiceCollection services, Type interfaceType,
+    /// <inheritdoc cref="UseSqliteDataSource{TInterface}(IServiceCollection, DatabaseSettings, Action{DatabaseSettings, DbContextOptionsBuilder}?)"/>
+    public static IServiceCollection UseSqliteDataSource(this IServiceCollection services, Type interfaceType,
         DatabaseSettings settings, Action<DatabaseSettings, DbContextOptionsBuilder>? configureProvider = null)
-        => services.AddDataSource<SqlLiteDataSourceOptions, DbContextOptionsBuilder>(
-            interfaceType, DataSourceProvider.SqlLite, settings, ApplyDefaults, configureProvider);
+        => services.AddDataSource<SqliteDataSourceOptions, DbContextOptionsBuilder>(
+            interfaceType, DataSourceProvider.Sqlite, settings, ApplyDefaults, configureProvider);
     #endregion
 
     #region Configuration
@@ -81,21 +81,21 @@ public static class SqlLiteBuilderExtensions
     /// <returns>The same service collection, for chaining.</returns>
     /// <exception cref="KeyNotFoundException">No data source has that name.</exception>
     /// <exception cref="TernaryDataSettingsException">The settings have validation errors.</exception>
-    public static IServiceCollection UseSqlLiteDataSource<TInterface>(this IServiceCollection services,
+    public static IServiceCollection UseSqliteDataSource<TInterface>(this IServiceCollection services,
         IConfiguration configuration, string name, Action<DatabaseSettings, DbContextOptionsBuilder>? configureProvider = null)
         where TInterface : class, IRecord
-        => services.UseSqlLiteDataSource(typeof(TInterface), DependenctInjectionExtentions.ReadSettings(configuration, name), configureProvider);
+        => services.UseSqliteDataSource(typeof(TInterface), DependenctInjectionExtentions.ReadSettings(configuration, name), configureProvider);
 
-    /// <inheritdoc cref="UseSqlLiteDataSource{TInterface}(IServiceCollection, IConfiguration, string, Action{DatabaseSettings, DbContextOptionsBuilder}?)"/>
-    public static IServiceCollection UseSqlLiteDataSource<TInterface>(this IServiceCollection services,
+    /// <inheritdoc cref="UseSqliteDataSource{TInterface}(IServiceCollection, IConfiguration, string, Action{DatabaseSettings, DbContextOptionsBuilder}?)"/>
+    public static IServiceCollection UseSqliteDataSource<TInterface>(this IServiceCollection services,
         IConfiguration configuration, string name, Action<DbContextOptionsBuilder> configureOptions)
         where TInterface : class, IRecord
-        => services.UseSqlLiteDataSource<TInterface>(configuration, name, DependenctInjectionExtentions.Adapt(configureOptions));
+        => services.UseSqliteDataSource<TInterface>(configuration, name, DependenctInjectionExtentions.Adapt(configureOptions));
 
-    /// <inheritdoc cref="UseSqlLiteDataSource{TInterface}(IServiceCollection, IConfiguration, string, Action{DatabaseSettings, DbContextOptionsBuilder}?)"/>
-    public static IServiceCollection UseSqlLiteDataSource(this IServiceCollection services, Type interfaceType,
+    /// <inheritdoc cref="UseSqliteDataSource{TInterface}(IServiceCollection, IConfiguration, string, Action{DatabaseSettings, DbContextOptionsBuilder}?)"/>
+    public static IServiceCollection UseSqliteDataSource(this IServiceCollection services, Type interfaceType,
         IConfiguration configuration, string name, Action<DatabaseSettings, DbContextOptionsBuilder>? configureProvider = null)
-        => services.UseSqlLiteDataSource(interfaceType, DependenctInjectionExtentions.ReadSettings(configuration, name), configureProvider);
+        => services.UseSqliteDataSource(interfaceType, DependenctInjectionExtentions.ReadSettings(configuration, name), configureProvider);
     #endregion
 
     /// <summary>

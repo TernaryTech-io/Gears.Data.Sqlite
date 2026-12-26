@@ -5,20 +5,20 @@ using System.Reflection;
 using System.Text;
 using Gears.Data.Conversion.Extensions;
 
-namespace Gears.Data.SqlLite.DataSourceBuilder;
+namespace Gears.Data.Sqlite.DataSourceBuilder;
 
 /// <summary>
 /// Generates CREATE/ALTER TABLE and index scripts from a record's Db* attributes, the same
 /// way <c>MsSqlScriptGenerator</c> does for SQL Server, adapted for what SQLite actually
 /// supports: no schemas (<see cref="DbTableAttribute.Schema"/> is ignored, matching
-/// <c>SqlLiteDataSourceBuilder.CreateSchema</c>/<c>DeleteSchema</c> which both throw), no
+/// <c>SqliteDataSourceBuilder.CreateSchema</c>/<c>DeleteSchema</c> which both throw), no
 /// clustered/filtered-with-options indexes (there is no SQLite equivalent of
 /// <c>MsSqlIndexAttribute</c>, so only the base <see cref="DbIndexAttribute"/> members apply),
 /// and no <c>ALTER COLUMN</c> - a type or nullability change is emitted as a full table
 /// rebuild (SQLite's standard "copy, drop, rename" pattern), while adding/dropping columns and
 /// indexes uses SQLite's own direct <c>ALTER TABLE</c> support.
 /// </summary>
-public class SqlLiteScriptGenerator
+public class SqliteScriptGenerator
 {
     /// <summary>
     /// The table and index script generators.
@@ -248,7 +248,7 @@ public class SqlLiteScriptGenerator
 
         /// <summary>
         /// Generates CREATE INDEX statements from <see cref="DbIndexAttribute"/>, grouped by
-        /// <c>GroupId</c> the same way <c>SqlLiteDataSource.BuildIndexes</c> groups them for
+        /// <c>GroupId</c> the same way <c>SqliteDataSource.BuildIndexes</c> groups them for
         /// the EF model. There is no SQLite-specific index attribute (no clustering/compression
         /// concept to express), so unlike MsSql's generator only the base attribute's members
         /// (Unique, IsDecendng, Name, GroupId, FilterSql) are read.
@@ -389,7 +389,7 @@ public class SqlLiteScriptGenerator
         }
 
         /// <summary>
-        /// SQLite has no concept of schemas (<c>SqlLiteDataSourceBuilder.CreateSchema</c>/
+        /// SQLite has no concept of schemas (<c>SqliteDataSourceBuilder.CreateSchema</c>/
         /// <c>DeleteSchema</c> both throw), so <see cref="DbTableAttribute.Schema"/> is never
         /// consulted here, unlike the MsSql generator.
         /// </summary>

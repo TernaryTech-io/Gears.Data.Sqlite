@@ -1,4 +1,4 @@
-namespace Gears.Data.SqlLite;
+namespace Gears.Data.Sqlite;
 
 /// <summary>
 /// A SQLite connection string, e.g. <c>Data Source=data/app.db;Mode=ReadOnly</c>.
@@ -7,17 +7,17 @@ namespace Gears.Data.SqlLite;
 /// <c>Data Source</c> is required. The file is read-only when <c>Mode=ReadOnly</c> is set, or
 /// when <c>Read Only</c> is present with any value other than <c>false</c>.
 /// </remarks>
-public class SqlLiteConnectionString : FileConnectionString
+public class SqliteConnectionString : FileConnectionString
 {
     private bool _readonly;
     private string _filePath = string.Empty;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="SqlLiteConnectionString"/> class.
+    /// Initializes a new instance of the <see cref="SqliteConnectionString"/> class.
     /// </summary>
     /// <param name="connectionString">The connection string to parse.</param>
     /// <exception cref="Exception">The connection string has no <c>Data Source</c>.</exception>
-    public SqlLiteConnectionString(string connectionString) : base(connectionString)
+    public SqliteConnectionString(string connectionString) : base(connectionString)
     {
     }
 

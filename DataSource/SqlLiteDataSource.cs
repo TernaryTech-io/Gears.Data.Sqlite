@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Microsoft.Extensions.Logging;
 using System.Reflection;
 
-namespace Gears.Data.SqlLite;
+namespace Gears.Data.Sqlite;
 
 /// <summary>
 /// The base for SQLite data sources. Stores <see cref="Key"/>s as 12-byte blobs, maps
@@ -14,24 +14,24 @@ namespace Gears.Data.SqlLite;
 /// </summary>
 /// <typeparam name="TData">The concrete data source type deriving from this class.</typeparam>
 /// <typeparam name="TRecord">The record interface (or base type) served by this data source.</typeparam>
-[DataSourceProvider(DataSourceProvider.SqlLite)]
-public abstract class SqlLiteDataSource<TData, TRecord> :
+[DataSourceProvider(DataSourceProvider.Sqlite)]
+public abstract class SqliteDataSource<TData, TRecord> :
     EFCoreDataSource<TData, TRecord, Key>,
     IDataFileSource, IDatabaseSource, IDataSource
     where TRecord : IRecord
     where TData : DbContext, IDatabaseSource<TRecord, Key>
 {
-    private readonly SqlLiteConnectionString _connectionString;
+    private readonly SqliteConnectionString _connectionString;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="SqlLiteDataSource{TData, TRecord}"/> class.
+    /// Initializes a new instance of the <see cref="SqliteDataSource{TData, TRecord}"/> class.
     /// </summary>
     /// <param name="settings">The database settings; <see cref="DataSourceSettings.ConnectionString"/> identifies the SQLite file.</param>
     /// <param name="options">The EF Core context options.</param>
     /// <param name="logger">The logger used by the data source.</param>
-    public SqlLiteDataSource(DatabaseSettings settings, DbContextOptions options, ILogger logger) : base(settings, options, logger)
+    public SqliteDataSource(DatabaseSettings settings, DbContextOptions options, ILogger logger) : base(settings, options, logger)
     {
-        _connectionString = new SqlLiteConnectionString(settings.ConnectionString);
+        _connectionString = new SqliteConnectionString(settings.ConnectionString);
         if (logger.IsEnabled(LogLevel.Trace))
             logger.LogTrace("{DataSource} opened on {Path} (read-only: {ReadOnly}).", GetType().Name, _connectionString.File.FullName, _connectionString.IsReadOnly);
     }
