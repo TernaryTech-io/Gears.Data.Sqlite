@@ -1,6 +1,6 @@
 # Gears.Data.Sqlite
 
-SQLite provider for Gears.Data, built on Entity Framework Core (`Microsoft.EntityFrameworkCore.Sqlite`).
+SQLite provider for Gears.Framework, built on Entity Framework Core (`Microsoft.EntityFrameworkCore.Sqlite`).
 
 ## Usage
 
@@ -9,7 +9,7 @@ Derive a data source and a provider for your record interface:
 ```csharp
 public class CustomerDb : SqliteDataSource<CustomerDb, ICustomerRecord>
 {
-    public CustomerDb(DatabaseSettings settings, DbContextOptions options, ILogger<CustomerDb> logger)
+    public CustomerDb(DatabaseSettings settings, DbContextOptions options, ILogger logger)
         : base(settings, options, logger) { }
 }
 
@@ -31,15 +31,15 @@ services.UseSqliteDataSource<ICustomerRecord>(s => s
 services.UseSqliteDataSource<ICustomerRecord>(configuration, "Customers");
 ```
 
-`UseSqlite` is applied for you with the settings' connection string, `ExecutionTimeout` (command timeout), `MaxBatchSize` and `Migrations.Assembly`. Pass a final `options => ...` argument to add logging or other `DbContextOptionsBuilder` configuration. See the Gears.Data.Core README for every setting.
+`UseSqlite` is applied for you with the settings' connection string, `ExecutionTimeout` (command timeout), `MaxBatchSize` and `Migrations.Assembly`. Pass a final `options => ...` argument to add logging or other `DbContextOptionsBuilder` configuration. See the [Gears.Framework data guide](https://github.com/TernaryTech-io/Gears.Framework/blob/main/docs/gears-data.md) for every setting.
 
-`ICustomerRecord` is your record interface (extending `IRecord`). Concrete record types implementing it are discovered and mapped automatically from the `Db*` attributes in Gears.Data.Core when `AutoConfigure` is on.
+`ICustomerRecord` is your record interface (extending `IRecord`). Concrete record types implementing it are discovered and mapped automatically from the `Db*` attributes in Gears.Framework when `AutoConfigure` is on.
 
 The connection string must include `Data Source`. The data source is read-only when it includes `Mode=ReadOnly` or `Read Only=true`. Avoid `Cache=Shared`: Microsoft.Data.Sqlite discourages it, and the factory logs a warning when it's set.
 
 ## File storage
 
-`provider.Upload(file)` / `Download(id)` store files through `SqliteFileStore` in the same database file, as 255 KiB blob chunks by default (`FileStorage.ChunkSize`; see the Gears.Data.Core README). Measured on a dev machine (net10.0):
+`provider.Upload(file)` / `Download(id)` store files through `SqliteFileStore` in the same database file, as 255 KiB blob chunks by default (`FileStorage.ChunkSize`; see the [Gears.Framework data guide](https://github.com/TernaryTech-io/Gears.Framework/blob/main/docs/gears-data.md)). Measured on a dev machine (net10.0):
 
 | File | Upload | Download |
 | --- | --- | --- |
@@ -70,12 +70,12 @@ Chunks of 64 KiB–1 MiB perform similarly. Very small chunks are slow: 1 KiB ch
 
 For early development, `SqliteScriptGenerator.SqlTableGenerator` generates CREATE and ALTER TABLE scripts straight from the attributes. Column type or nullability changes are emitted as a full table rebuild, since SQLite has no `ALTER COLUMN`.
 
-## Part of Gears.Data
+## Part of Gears.Framework
 
-This library is one piece of [Gears.Data](https://github.com/TernaryTech-io/Gears.Data), a framework that simplifies working with data from multiple sources (files, databases and APIs) behind one CRUD-style API (`Fetch`, `Insert`, `Update`, `Upsert`, `Delete`, `AsQueryable`) with attribute-driven auto-configuration.
+This library is one piece of [Gears.Framework](https://github.com/TernaryTech-io/Gears.Framework), a framework that simplifies working with data from multiple sources (files, databases and APIs) behind one CRUD-style API (`Fetch`, `Insert`, `Update`, `Upsert`, `Delete`, `AsQueryable`) with attribute-driven auto-configuration.
 
-Targets `net9.0` and `net10.0`. Early and actively evolving; APIs may change.
+Targets `net10.0`. Early and actively evolving; APIs may change.
 
 ## License
 
-See [LICENSE](LICENSE).
+See [LICENSE](https://github.com/TernaryTech-io/Gears.Data.Sqlite/blob/main/LICENSE).

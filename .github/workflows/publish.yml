@@ -1,0 +1,34 @@
+# Publishes releases to nuget.org. Gitea's build of main tags each release (v0.2.0); when the tag is
+# mirrored here, this publishes the same commit with the same version.
+name: Publish to nuget.org
+
+on:
+  push:
+    tags: ['v*.*.0']
+  workflow_dispatch:      # to run a release again, choose its tag under "Use workflow from"
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
+    env:
+      PROJECT: Gears.Data.Sqlite
+      DOTNET_NOLOGO: true
+    steps:
+      # The provider builds inside Gears.Framework, which has the package versions and build settings.
+      - name: Get Gears.Framework
+        run: git clone --depth 1 --branch main "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/Gears.Framework.git" .
+      - uses: actions/checkout@v5
+        with:
+          path: src/Providers/Gears.Data.Sqlite
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Build, pack and publish
+        run: bash eng/publish.sh nuget "src/Providers/$PROJECT/$PROJECT.csproj"
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
